@@ -206,7 +206,7 @@
     if (USE_SUPABASE) {
       if (statModeSub) statModeSub.textContent = "Supabase Online";
       if (profSource) profSource.textContent = "Supabase Online";
-      if (authDbHint) authDbHint.textContent = "Общая онлайн-база с лаунчером (Supabase)";
+      if (authDbHint) authDbHint.textContent = "Общая онлайн-база с лаунчером";
       try {
         const st = await supabaseRpc("svyaz_public_stats");
         if (st && typeof st.totalUsers === "number" && statUsers) {

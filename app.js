@@ -339,6 +339,11 @@
     $("top").style.display = "none";
     $("cabinetPage").classList.add("open");
     $("cabinetPage").setAttribute("aria-hidden", "false");
+    const nc = $("navCabinet");
+    if (nc) nc.classList.add("active");
+    if (location.hash !== "#cabinet") {
+      try { history.replaceState(null, "", "#cabinet"); } catch (_) {}
+    }
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
@@ -348,8 +353,13 @@
       page.classList.remove("open");
       page.setAttribute("aria-hidden", "true");
     }
+    const nc = $("navCabinet");
+    if (nc) nc.classList.remove("active");
     const top = $("top");
     if (top) top.style.display = "";
+    if (location.hash === "#cabinet") {
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
+    }
   }
 
   function setCabinetTab(tab) {
@@ -842,8 +852,22 @@
     $("adminMsg").textContent = "JSON сгенерирован и скопирован в буфер обмена";
   });
 
+  // Hash routing for #cabinet
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#cabinet") {
+      if (currentSession) openCabinet();
+      else openAuth("login");
+    } else if ($("cabinetPage") && $("cabinetPage").classList.contains("open")) {
+      closeCabinet();
+    }
+  });
+
   // Init
   currentSession = getStoredSession();
   updateNavUi();
   refreshStats();
+  if (location.hash === "#cabinet") {
+    if (currentSession) openCabinet();
+    else openAuth("login");
+  }
 })();

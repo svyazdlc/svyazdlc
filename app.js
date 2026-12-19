@@ -768,8 +768,17 @@
   const brandLink = document.querySelector(".brand");
   if (brandLink) brandLink.addEventListener("click", closeCabinet);
   document.querySelectorAll('.nav-links a[href^="#"]').forEach((a) => {
+    if (a.id === "navCabinet") return;
     a.addEventListener("click", closeCabinet);
   });
+  const navCab = $("navCabinet");
+  if (navCab) {
+    navCab.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (currentSession) openCabinet();
+      else openAuth("login");
+    });
+  }
 
   $("authTabs").querySelectorAll(".tab-btn").forEach((b) => {
     b.addEventListener("click", () => setAuthMode(b.dataset.mode));

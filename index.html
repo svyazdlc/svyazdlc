@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>СвязьDlc — Клиент Minecraft 1.21.11</title>
+  <link rel="icon" type="image/png" href="assets/avatar.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Glass Navbar -->
+  <header class="navbar">
+    <div class="nav-inner container">
+      <a href="#top" class="brand">
+        <img src="assets/avatar.png" alt="СвязьDlc" class="brand-avatar" />
+        <div class="brand-meta">
+          <span class="brand-name">СвязьDlc</span>
+          <span class="brand-ver" id="navVersion">1.21.11 · Fabric</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#features">Функции</a>
+        <a href="#themes">Темы</a>
+        <a href="#download">Скачать</a>
+        <a href="https://t.me/CwyazDlc" target="_blank" rel="noopener" id="navTelegram">Telegram</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-ghost" id="btnNavAuth" type="button">Войти</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg">
+        <img src="assets/bg_obsidian.jpg" alt="" class="hero-bg-img" id="heroBgImg" />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <span class="status-dot"></span>
+          <span id="heroBadgeText">1.21.11 · Fabric · Автономный лаунчер</span>
+        </div>
+
+        <div class="hero-wordmark" aria-label="СвязьDlc">
+          <span class="wm-solid">СВЯЗЬ</span>
+          <span class="wm-outline">DLC</span>
+        </div>
+
+        <h1 class="hero-title">
+          Чистый клиент. <span class="accent-text">Без лишнего шума.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Обсидиановый ClickGUI, автономный EXE-лаунчер с запуском в памяти,
+          выбор тем и единая система аккаунтов с постоянным UID.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#auth" class="btn-primary is-locked" id="btnHeroDownload">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Скачать лаунчер</span>
+          </a>
+          <button class="btn-secondary" id="btnHeroAuth" type="button">
+            Создать аккаунт
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <span class="stat-val" id="statUsers">1+</span>
+            <span class="stat-lbl">Пользователей</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-pill">
+            <span class="stat-val stat-online" id="statMode">Online</span>
+            <span class="stat-lbl" id="statModeSub">Supabase Online</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-pill">
+            <span class="stat-val">1.21.11</span>
+            <span class="stat-lbl">Fabric Loader</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Theme Preview -->
+    <section id="themes" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Темы лаунчера и меню</h2>
+          <p>Переключай оформление прямо здесь — те же 3 атмосферных фона встроены в лаунчер и клиент в высоком качестве.</p>
+        </div>
+
+        <div class="theme-showcase">
+          <div class="theme-viewport">
+            <img src="assets/bg_obsidian.jpg" alt="Обсидиановый пик" class="theme-layer active" data-theme="obsidian" />
+            <img src="assets/bg_sakura.jpg" alt="Ночная сакура" class="theme-layer" data-theme="sakura" />
+            <img src="assets/bg_crimson.jpg" alt="Багровый закат" class="theme-layer" data-theme="crimson" />
+            <div class="theme-scrim"></div>
+
+            <!-- Mock Mini Launcher UI -->
+            <div class="mock-top">
+              <div class="mock-brand">
+                <img src="assets/avatar.png" alt="" />
+                <div>
+                  <strong>СвязьDlc</strong>
+                  <span>1.21.11 · Fabric · UID 1</span>
+                </div>
+              </div>
+              <div class="mock-capsule">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="mock-bottom">
+              <div class="mock-caption" id="themeCaption">Обсидиановый пик</div>
+              <div class="theme-thumbs">
+                <button class="thumb-btn active" type="button" data-theme="obsidian" data-title="Обсидиановый пик">
+                  <img src="assets/bg_obsidian.jpg" alt="Обсидиановый пик" />
+                </button>
+                <button class="thumb-btn" type="button" data-theme="sakura" data-title="Ночная сакура">
+                  <img src="assets/bg_sakura.jpg" alt="Ночная сакура" />
+                </button>
+                <button class="thumb-btn" type="button" data-theme="crimson" data-title="Багровый закат">
+                  <img src="assets/bg_crimson.jpg" alt="Багровый закат" />
+                </button>
+              </div>
+              <div class="mock-dock">
+                <div class="mock-input">67pokoyo</div>
+                <div class="mock-ram"><span>2G</span><span class="active">4G</span><span>6G</span><span>8G</span></div>
+                <div class="mock-play">▶ Играть</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Что внутри клиента</h2>
+          <p>Собрано для стабильной игры, высокой читаемости и чистого запуска без лишних файлов.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="3" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="21" y2="12"/></svg>
+            </div>
+            <h3>AttackAura &amp; Rotations</h3>
+            <p>Только проверенные ротации: <strong>УспешныйПроект</strong>, <strong>Успешный</strong> и <strong>67</strong> — со встроенным отключаемым бектреком.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>BackTrack &amp; Freeze</h3>
+            <p>Отдельный Freeze BackTrack с задержкой пакетов, пинг-настройками и аккуратной отрисовкой хитбокса заморозки.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3>MaceHelper &amp; AirStuck</h3>
+            <p>Обновлённый MaceHelper и AirStuck с автоматическим отпусканием на 1 тик каждые 3.8 секунды.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            </div>
+            <h3>Crisp ClickGUI &amp; HUD</h3>
+            <p>Чёткий обсидиановый интерфейс без мыла, тумана и размытых ореолов — идеальная читаемость в бою.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Автономный лаунчер</h3>
+            <p>Один файл <code>СвязьDlc.exe</code>: скрипт запуска работает прямо в памяти, на диске нет лишних <code>.ps1</code> и <code>.bat</code>.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3>Аккаунты, UID &amp; HWID</h3>
+            <p>Регистрация, привязка к ПК, роли (<code>ADMIN</code>, <code>BETA</code>, <code>ELITA</code>, <code>YOUTUBE</code>, <code>DEFAULT</code>), баны и вайтлист.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download & Quick Start -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="download-card">
+          <div class="download-info">
+            <span class="eyebrow">Быстрый старт</span>
+            <h2>Запуск за 3 шага</h2>
+            <ol class="steps-list">
+              <li>
+                <span class="step-num">1</span>
+                <div>
+                  <strong>Создай аккаунт</strong>
+                  <p>Зарегистрируйся прямо на сайте или при первом запуске лаунчера — получишь свой постоянный UID.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div>
+                  <strong>Скачай СвязьDlc.exe</strong>
+                  <p>Автономный лаунчер сам распакует клиент, проверит Java 21 и подготовит Fabric 1.21.11.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div>
+                  <strong>Войди и нажми «Играть»</strong>
+                  <p>Выбери тему, объём ОЗУ (2G–8G), ник — и заходи в игру.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="download-actions">
+            <a href="#auth" class="btn-primary btn-lg is-locked" id="btnCardDownload">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Создать аккаунт и скачать</span>
+            </a>
+            <p class="download-lock-note" id="downloadLockNote">Чтобы скачать лаунчер, сначала создай аккаунт или войди</p>
+            <a href="https://t.me/CwyazDlc" target="_blank" rel="noopener" class="btn-link" id="btnCardTelegram">
+              Поддержка и новости в Telegram →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Page Personal Cabinet -->
+  <section id="cabinetPage" class="cabinet-page" aria-hidden="true">
+    <div class="container cabinet-layout">
+      <aside class="cab-sidebar">
+        <div class="cab-profile-card">
+          <img src="assets/avatar.png" alt="СвязьDlc" class="cab-avatar-lg" />
+          <div class="cab-name-row">
+            <h2 id="cabLogin">—</h2>
+            <span class="role-badge" id="cabRole">DEFAULT</span>
+          </div>
+          <p class="cab-sub" id="cabUidMeta">UID —</p>
+        </div>
+
+        <nav class="cab-nav" id="cabTabs">
+          <button class="cab-nav-btn active" type="button" data-tab="profile">Профиль и скачивание</button>
+          <button class="cab-nav-btn" type="button" data-tab="security">Безопасность</button>
+          <button class="cab-nav-btn" type="button" data-tab="admin" id="cabAdminTabBtn" style="display:none;">Админ-панель</button>
+        </nav>
+
+        <div class="cab-sidebar-foot">
+          <button class="btn-secondary btn-full" id="btnCabHome" type="button">← На главную</button>
+          <button class="btn-danger-ghost btn-full" id="btnLogout" type="button">Выйти из аккаунта</button>
+        </div>
+      </aside>
+
+      <div class="cab-main">
+        <!-- Profile Tab -->
+        <div class="cab-pane active" id="paneProfile">
+          <div class="cab-main-head">
+            <h1>Личный кабинет</h1>
+            <p>Добро пожаловать — здесь твой UID, статус доступа и загрузка лаунчера.</p>
+          </div>
+
+          <div class="cab-dl-card">
+            <div>
+              <strong>Лаунчер СвязьDlc</strong>
+              <p>Windows x64 · 1.21.11 Fabric · 74.2 МБ · Прямая загрузка</p>
+            </div>
+            <div class="cab-dl-actions">
+              <a href="#auth" class="btn-primary is-locked" id="btnCabDownload">Скачать СвязьDlc.exe</a>
+              <button class="btn-secondary" id="btnCopyProfile" type="button">Скопировать профиль</button>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-tile">
+              <span class="info-label">Постоянный UID</span>
+              <strong class="info-value" id="profUid">—</strong>
+            </div>
+            <div class="info-tile">
+              <span class="info-label">Роль / Приписка</span>
+              <strong class="info-value" id="profRole">DEFAULT</strong>
+            </div>
+            <div class="info-tile">
+              <span class="info-label">Статус доступа</span>
+              <strong class="info-value stat-online" id="profStatus">Активен</strong>
+            </div>
+            <div class="info-tile">
+              <span class="info-label">Привязанный HWID</span>
+              <strong class="info-value mono" id="profHwid">Не привязан</strong>
+            </div>
+            <div class="info-tile">
+              <span class="info-label">Дата регистрации</span>
+              <strong class="info-value" id="profCreated">—</strong>
+            </div>
+            <div class="info-tile">
+              <span class="info-label">Версия клиента</span>
+              <strong class="info-value">1.21.11 Fabric</strong>
+            </div>
+          </div>
+
+          <div class="cab-hint">
+            <strong>Как зайти в игру:</strong> скачай <code>СвязьDlc.exe</code>, запусти и войди под этим же логином и паролем — HWID привяжется к твоему ПК автоматически.
+          </div>
+          <div class="form-msg" id="cabMsg"></div>
+        </div>
+
+        <!-- Security Tab -->
+        <div class="cab-pane" id="paneSecurity">
+          <div class="cab-main-head">
+            <h1>Безопасность аккаунта</h1>
+            <p>Смена пароля синхронизируется с сайтом и лаунчером.</p>
+          </div>
+
+          <form id="passChangeForm" class="cab-form" novalidate>
+            <div class="field">
+              <label for="secOldPass">Текущий пароль</label>
+              <input type="password" id="secOldPass" autocomplete="current-password" maxlength="64" placeholder="Введи текущий пароль" required />
+            </div>
+            <div class="field">
+              <label for="secNewPass">Новый пароль</label>
+              <input type="password" id="secNewPass" autocomplete="new-password" maxlength="64" placeholder="Минимум 4 символа" required />
+            </div>
+            <div class="field">
+              <label for="secConfirmPass">Повторите новый пароль</label>
+              <input type="password" id="secConfirmPass" autocomplete="new-password" maxlength="64" placeholder="Повтори новый пароль" required />
+            </div>
+            <button class="btn-primary" id="btnChangePass" type="submit">Сохранить новый пароль</button>
+            <div class="form-msg" id="secMsg"></div>
+          </form>
+        </div>
+
+        <!-- Admin Tab -->
+        <div class="cab-pane" id="paneAdmin">
+          <div class="cab-main-head">
+            <h1>Админ-панель</h1>
+            <p>Управление ролями, банами, HWID и создание аккаунтов с любыми приписками.</p>
+          </div>
+
+          <!-- Supabase Live Admin View -->
+          <div id="adminSupabaseView" style="display:none;">
+            <div class="admin-toolbar">
+              <input type="text" id="adminSearch" placeholder="Поиск по логину, UID или HWID…" class="admin-search" />
+              <label class="toggle-chip">
+                <input type="checkbox" id="adminWhitelist" />
+                <span>Whitelist</span>
+              </label>
+              <button class="btn-secondary btn-sm" id="btnAdminRefresh" type="button">Обновить</button>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>UID</th>
+                    <th>Логин</th>
+                    <th>Роль</th>
+                    <th>HWID</th>
+                    <th>Действия</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersBody"></tbody>
+              </table>
+            </div>
+            <div class="admin-create-box">
+              <div class="admin-create-title">Создать аккаунт (админ — доступны любые приписки)</div>
+              <div class="admin-create-grid">
+                <input type="text" id="admCreateLogin" maxlength="20" placeholder="Логин (напр. ELITA_Nick)" />
+                <input type="password" id="admCreatePass" maxlength="64" placeholder="Пароль" />
+                <select id="admCreateRole">
+                  <option value="DEFAULT">DEFAULT</option>
+                  <option value="BETA">BETA</option>
+                  <option value="ELITA">ELITA</option>
+                  <option value="YOUTUBE">YOUTUBE</option>
+                  <option value="ADMIN">ADMIN</option>
+                </select>
+                <input type="text" id="admCreateHwid" placeholder="HWID (или *)" />
+                <button class="btn-primary btn-sm" id="btnAdminCreate" type="button">Создать</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- GitHub JSON Generator Fallback View -->
+          <div id="adminJsonView">
+            <p class="admin-note">
+              Сейчас сайт работает в режиме <strong>GitHub + локально</strong>. Подключи бесплатный Supabase по инструкции <code>SITE_SETUP.md</code> для живой таблицы и автовыдачи UID, либо сгенерируй готовый блок для <code>uids.json</code> здесь:
+            </p>
+            <div class="gen-grid">
+              <input type="number" id="genUid" placeholder="UID (напр. 2)" min="1" />
+              <input type="text" id="genLogin" placeholder="Логин" />
+              <input type="password" id="genPass" placeholder="Пароль" />
+              <input type="text" id="genHwid" placeholder="HWID (или *)" />
+              <select id="genRole">
+                <option value="DEFAULT">DEFAULT</option>
+                <option value="BETA">BETA</option>
+                <option value="ELITA">ELITA</option>
+                <option value="YOUTUBE">YOUTUBE</option>
+                <option value="ADMIN">ADMIN</option>
+              </select>
+              <button class="btn-primary btn-sm" id="btnGenUser" type="button">Сгенерировать JSON</button>
+            </div>
+            <pre class="code-out" id="genOutput">{ /* Здесь появится готовый блок для uids.json */ }</pre>
+          </div>
+
+          <div class="form-msg" id="adminMsg"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/avatar.png" alt="" />
+        <span>СвязьDlc · 1.21.11 Fabric</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://t.me/CwyazDlc" target="_blank" rel="noopener" id="footerTelegram">Telegram</a>
+        <a href="#download">Скачать</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal (Animated Вход | Регистрация + Remember Me) -->
+  <div class="modal-backdrop" id="authModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="modal-close" id="btnCloseAuth" type="button" aria-label="Закрыть">×</button>
+      <h2 class="modal-title" id="authTitle">Вход в СвязьDlc</h2>
+      <p class="modal-sub" id="authDbHint">Проверка аккаунтов</p>
+
+      <div class="tabs-bar" id="authTabs">
+        <div class="tabs-pill" id="authTabsPill"></div>
+        <button class="tab-btn active" type="button" data-mode="login">Вход</button>
+        <button class="tab-btn" type="button" data-mode="register">Регистрация</button>
+      </div>
+
+      <form id="authForm" novalidate>
+        <div class="field">
+          <label for="authLogin">Логин</label>
+          <input type="text" id="authLogin" autocomplete="username" maxlength="20" placeholder="Например, Player123" required />
+        </div>
+
+        <div class="field">
+          <label for="authPassword">Пароль</label>
+          <input type="password" id="authPassword" autocomplete="current-password" maxlength="64" placeholder="Минимум 4 символа" required />
+        </div>
+
+        <div class="field field-confirm" id="confirmField">
+          <label for="authConfirm">Повторите пароль</label>
+          <input type="password" id="authConfirm" autocomplete="new-password" maxlength="64" placeholder="Повтори пароль" />
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="authRemember" />
+          <span class="checkbox-box">
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6.5 4.8 9.2 10 3.5"/></svg>
+          </span>
+          <span>Запомнить меня</span>
+        </label>
+
+        <button class="btn-primary btn-full" id="btnAuthSubmit" type="submit">Войти</button>
+        <div class="form-msg" id="authMsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
